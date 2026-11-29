@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t d">
+<title id="t">REBEL — claw R symbol</title><desc id="d">A standalone crimson R crossed by three deep claw slashes.</desc>
+<defs><linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F47780"/><stop offset="1" stop-color="#B82039"/></linearGradient></defs>
+<path d="M48 218V38H137Q213 38 213 111Q213 159 170 177L225 218H161L119 183H104V218Z M104 91V132H137Q157 132 157 111Q157 91 137 91Z" fill="url(#red)"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M42 34L119 177" stroke="#8F182D" stroke-width="17"/>
+ <path d="M82 25L158 165" stroke="#F7A0A0" stroke-width="11"/>
+ <path d="M122 18L197 150" stroke="#A91F35" stroke-width="14"/>
+ <path d="M119 177Q154 194 195 185" stroke="#F47780" stroke-width="7"/>
+</g>
+<style>svg{transition:transform .25s,filter .25s}svg:hover{transform:translateY(-2px);filter:drop-shadow(0 5px 9px #D83D4D77)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</svg>

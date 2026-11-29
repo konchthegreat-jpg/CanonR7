@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expedition — REBEL · EOS R7</title>
+<meta name="description" content="Stand on the summit at golden hour, look through the Canon EOS R7, and take photographs that live for five seconds.">
+<link rel="icon" href="assets/brand/rebel-symbol.svg" type="image/svg+xml">
+<link href="https://fonts.cdnfonts.com/css/storia" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rebel.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="scene-page">
+
+<a class="skip-link" href="#gl">Skip to scene</a>
+<div class="page-frame" aria-hidden="true"><i class="corner"></i><i class="gem top"></i><i class="gem bottom"></i></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="box">
+    <img src="assets/brand/loaders/rebel-camera-loader.svg" alt="">
+    <div class="word">Climbing</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<canvas id="gl" class="webgl" aria-label="First-person mountain summit with a Canon EOS R7 on a tripod"></canvas>
+
+<header class="topnav">
+  <a class="brand" href="index.html" aria-label="REBEL home">
+    <img src="assets/brand/rebel-symbol.svg" alt="">
+    <span class="word">Rebel</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="index.html">Overview</a>
+    <a href="mechanics.html">Mechanics</a>
+    <a href="teardown.html">Teardown</a>
+    <a href="expedition.html" aria-current="page">Expedition</a>
+  </nav>
+  <span class="badge">EOS R7</span>
+</header>
+
+<div class="scene-head">
+  <span class="kicker">Chapter 04 — Finale</span>
+  <h1>Expedition</h1>
+  <p class="lede">You can't walk. You can only look — and shoot. Drag or use ← → to take in the ridge line.</p>
+</div>
+
+<section class="hud glass" style="right: clamp(18px, 4vw, 56px); top: 92px; width: 300px;" aria-label="Situation report">
+  <h3>Summit · 2 847 m</h3>
+  <p>Wind: light, north-west. Light: golden hour, low and warm. The rig has been on the tripod for an hour. It's your turn.</p>
+  <div class="readout">Frames taken <b id="frame-count">000</b></div>
+</section>
+
+<div class="peek-cta" id="peek-cta" style="bottom: 118px;">
+  <button class="btn btn--primary" id="peek-btn" style="padding: 14px 26px; font-size: 15px;">
+    Peek into the viewfinder
+    <svg class="arrow" viewBox="0 0 22 10" fill="none" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <span class="key"><kbd>E</kbd> peek · <kbd>Space</kbd> release · <kbd>Esc</kbd> step back</span>
+</div>
+
+<div class="drag-hint" aria-hidden="true" style="bottom: 74px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/></svg>
+  Drag to look around
+</div>
+
+<!-- ============ EVF overlay ============ -->
+<div class="evf" id="evf" role="dialog" aria-label="R7 electronic viewfinder">
+  <div class="frame">
+    <canvas id="evf-canvas" aria-label="Live view through the R7 viewfinder"></canvas>
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+  </div>
+  <div class="photo-slot" id="evf-photo" style="display:none">
+    <img id="evf-photo-img" alt="The photograph you just took">
+  </div>
+  <div class="hud-strip" style="bottom: 5vh;">
+    <span class="rec" id="evf-state">LIVE</span>
+    <span>1/500</span><span>F5.6</span><span>ISO 400</span>
+    <span class="nv">AF ▣</span><span>RAW</span>
+  </div>
+  <button class="btn btn--ghost" id="shutter-release" style="position:absolute; bottom: 11vh; left:50%; transform:translateX(-50%); z-index:5; padding: 12px 26px; font-size: 14px;">
+    Release shutter
+  </button>
+  <button class="btn btn--ghost" id="evf-exit" style="position:absolute; top: 5vh; right: 4vw; padding: 10px 20px; font-size: 13px;">
+    Step back · Esc
+  </button>
+  <span class="close-hint">EOS R7 · EVF · 2.36M OLED</span>
+</div>
+
+<div class="capture-flash" id="capture-flash" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer style="position:absolute; bottom:0; left:0; right:0; z-index:0; padding: 16px 6vw; border-top: 1px solid rgba(215,183,123,.14); display:flex; justify-content:space-between; align-items:center;">
+  <span class="fine data">04 — Expedition</span>
+  <a class="btn btn--ghost" href="index.html" style="padding: 10px 22px; font-size: 14px;">Back to Overview
+    <svg class="arrow" viewBox="0 0 22 10" fill="none" aria-hidden="true" style="transform:rotate(180deg)"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+  </a>
+</footer>
+
+<script type="module">
+  import { initShell } from './js/shell.js';
+  import { initExpedition } from './js/scenes/peak.js';
+  initShell('Climbing');
+  initExpedition();
+</script>
+</body>
+</html>

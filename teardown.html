@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teardown — REBEL · EOS R7</title>
+<meta name="description" content="An accurately labeled exploded view of the Canon EOS R7 — every module from flange to battery.">
+<link rel="icon" href="assets/brand/rebel-symbol.svg" type="image/svg+xml">
+<link href="https://fonts.cdnfonts.com/css/storia" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rebel.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#gl">Skip to model</a>
+<div class="page-frame" aria-hidden="true"><i class="corner"></i><i class="gem top"></i><i class="gem bottom"></i></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="box">
+    <img src="assets/brand/loaders/rebel-camera-loader.svg" alt="">
+    <div class="word">Splitting the body</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<section class="hero" id="teardown-track" style="height: 340vh;">
+  <div style="position: sticky; top: 0; height: 100vh; overflow: hidden;">
+    <canvas id="gl" class="webgl" style="position:absolute; inset:0; width:100%; height:100%;" aria-label="Exploded 3D model of the Canon EOS R7 with labels"></canvas>
+
+    <header class="topnav">
+      <a class="brand" href="index.html" aria-label="REBEL home">
+        <img src="assets/brand/rebel-symbol.svg" alt="">
+        <span class="word">Rebel</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="mechanics.html">Mechanics</a>
+        <a href="teardown.html" aria-current="page">Teardown</a>
+        <a href="expedition.html">Expedition</a>
+      </nav>
+      <span class="badge">EOS R7</span>
+    </header>
+
+    <div class="scene-head">
+      <span class="kicker">Chapter 03</span>
+      <h1>Teardown</h1>
+      <p class="lede">Fourteen modules, one flange. Scroll to pull the system apart — every label tracks its part in space.</p>
+    </div>
+
+    <div class="label-layer" id="label-layer" aria-hidden="true"></div>
+
+    <section class="hud glass" id="controls" style="right: clamp(18px, 4vw, 56px); top: 92px; width: 280px;" aria-label="Explosion controls">
+      <h3>Explosion</h3>
+      <label class="ctl-label" for="explode-range">Spread — scroll or slide</label>
+      <input type="range" id="explode-range" min="0" max="100" value="0">
+      <div class="readout">Separation <b id="explode-readout">0%</b></div>
+
+      <span class="ctl-label" style="margin-top:18px">Labels</span>
+      <div class="seg" id="labels-seg" role="group" aria-label="Labels visibility">
+        <button data-v="on" aria-pressed="true">On</button>
+        <button data-v="off" aria-pressed="false">Off</button>
+      </div>
+      <p>Orbit freely once you grab the model. Scroll still controls the explosion.</p>
+    </section>
+
+    <div class="drag-hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v8M12 8l-2 2M12 8l2 2M12 16l-2-2M12 16l2-2"/></svg>
+      Scroll to explode · drag to orbit
+    </div>
+  </div>
+</section>
+
+<footer style="display:flex; justify-content:space-between; align-items:center; padding: 26px 6vw;">
+  <span class="fine data">03 — Teardown</span>
+  <a class="btn btn--primary" href="expedition.html" style="padding: 10px 22px; font-size: 14px;">Next · Expedition
+    <svg class="arrow" viewBox="0 0 22 10" fill="none" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+  </a>
+</footer>
+
+<script type="module">
+  import { initShell } from './js/shell.js';
+  import { initTeardown } from './js/scenes/exploded.js';
+  initShell('Splitting the body');
+  initTeardown();
+</script>
+</body>
+</html>
