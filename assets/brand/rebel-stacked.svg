@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-labelledby="t d">
+<title id="t">REBEL — stacked wordmark</title><desc id="d">Red stacked REBEL wordmark with three prominent tiger claw cuts through its R.</desc>
+<defs><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F47780"/><stop offset="1" stop-color="#B82039"/></linearGradient></defs>
+<text x="250" y="300" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="112" font-weight="900" letter-spacing="-5" fill="url(#red)">REBEL</text>
+<g fill="none" stroke-linecap="round">
+ <path d="M67 129L156 284L184 271L103 112" stroke="#951A30" stroke-width="15"/>
+ <path d="M108 108L195 264L222 251L145 91" stroke="#F7A0A0" stroke-width="9"/>
+ <path d="M150 91L236 247L260 235L187 77" stroke="#A91F35" stroke-width="12"/>
+ <path d="M158 283Q205 306 269 280" stroke="#F47780" stroke-width="7"/>
+ <path d="M198 263Q245 284 306 257" stroke="#A91F35" stroke-width="9"/>
+</g>
+<style>svg{transition:filter .25s}svg:hover{filter:drop-shadow(0 6px 10px #D83D4D66)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</svg>

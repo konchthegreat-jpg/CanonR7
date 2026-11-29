@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="t d">
+<title id="t">REBEL — compact claw-cut wordmark</title><desc id="d">Compact red REBEL wordmark with three tiger-claw cuts concentrated through the R.</desc>
+<defs><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F47780"/><stop offset="1" stop-color="#B82039"/></linearGradient></defs>
+<text x="450" y="166" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="166" font-weight="900" letter-spacing="-5" fill="url(#red)">REBEL</text>
+<g fill="none" stroke-linecap="round">
+ <path d="M101 31L201 168L245 155L152 22" stroke="#9D1C32" stroke-width="13"/>
+ <path d="M144 18L244 153L281 139L191 9" stroke="#F7A0A0" stroke-width="8"/>
+ <path d="M187 8L285 137L318 124L235 3" stroke="#B82039" stroke-width="10"/>
+ <path d="M232 154Q282 170 346 148" stroke="#F47780" stroke-width="5"/>
+ <path d="M250 139Q303 151 369 128" stroke="#A91F35" stroke-width="7"/>
+</g>
+<style>svg{transition:filter .25s}svg:hover{filter:drop-shadow(0 4px 8px #D83D4D66)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</svg>

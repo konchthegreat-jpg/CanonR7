@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">REBEL — claw-cut primary wordmark</title>
+<desc id="desc">A bold crimson REBEL wordmark with three forceful tiger-claw cuts tearing through the first R and dragging red material into long directional streaks.</desc>
+<defs>
+ <linearGradient id="ink" x1="0" y1="0" x2=".15" y2="1">
+  <stop stop-color="#F47780"/><stop offset=".42" stop-color="#E04455"/><stop offset="1" stop-color="#B82039"/>
+ </linearGradient>
+ <linearGradient id="cut" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#FFB0AD"/><stop offset=".48" stop-color="#F45B69"/><stop offset="1" stop-color="#9D1C32"/>
+ </linearGradient>
+ <filter id="rough" x="-30%" y="-40%" width="160%" height="180%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <clipPath id="rClip"><path d="M165 78H288Q399 78 399 171Q399 238 336 258L427 305H320L239 262H232V305H165Z M232 137V207H281Q325 207 325 172Q325 137 281 137Z"/></clipPath>
+</defs>
+<!-- Main lettering -->
+<g id="wordmark">
+ <text x="600" y="290" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="250" font-weight="900" letter-spacing="-8" fill="url(#ink)">REBEL</text>
+ <!-- Recut the R's surface with three deep, tapered claw gouges -->
+ <g clip-path="url(#rClip)" filter="url(#rough)">
+  <path d="M137 103L173 75L286 252L270 274Z" fill="#8F182D"/>
+  <path d="M183 70L220 55L324 232L307 250Z" fill="#9E1C33"/>
+  <path d="M229 56L263 48L365 209L347 226Z" fill="#A51E35"/>
+  <path d="M148 98L169 82L284 251L272 261Z" fill="url(#cut)" opacity=".95"/>
+  <path d="M194 72L215 63L321 229L309 239Z" fill="url(#cut)" opacity=".92"/>
+  <path d="M240 59L259 54L362 205L350 215Z" fill="url(#cut)" opacity=".9"/>
+ </g>
+ <!-- Material dragged out from the cuts, kept inside the wordmark footprint -->
+ <g fill="none" stroke-linecap="round">
+  <path d="M282 252Q350 270 414 257" stroke="#F47780" stroke-width="8" opacity=".9"/>
+  <path d="M319 230Q385 241 458 220" stroke="#B82039" stroke-width="11" opacity=".95"/>
+  <path d="M355 208Q415 212 480 190" stroke="#F7A0A0" stroke-width="4" opacity=".9"/>
+ </g>
+ <!-- Fast, fine red motion trails through the rest of the lettering -->
+ <g fill="none" stroke-linecap="round" opacity=".88">
+  <path d="M397 235L1050 65" stroke="#F58A8F" stroke-width="5"/>
+  <path d="M421 259L1090 92" stroke="#A91F35" stroke-width="8"/>
+  <path d="M448 276L1010 135" stroke="#F8B0A9" stroke-width="2.5"/>
+ </g>
+</g>
+<style>
+#wordmark{transform-origin:50% 55%;transition:filter .25s ease,transform .25s ease}
+#wordmark:hover{filter:drop-shadow(0 5px 10px #D83D4D66);transform:skewX(-1deg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</svg>

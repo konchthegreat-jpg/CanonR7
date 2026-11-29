@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanics — REBEL · EOS R7</title>
+<meta name="description" content="An interactive working model of the Canon EOS R7: zoom the lens, raise the flash, swing the articulating screen.">
+<link rel="icon" href="assets/brand/rebel-symbol.svg" type="image/svg+xml">
+<link href="https://fonts.cdnfonts.com/css/storia" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rebel.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="scene-page">
+
+<a class="skip-link" href="#controls">Skip to controls</a>
+<div class="page-frame" aria-hidden="true"><i class="corner"></i><i class="gem top"></i><i class="gem bottom"></i></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="box">
+    <img src="assets/brand/loaders/rebel-camera-loader.svg" alt="">
+    <div class="word">Bench setup</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<canvas id="gl" class="webgl" aria-label="Interactive 3D model of the Canon EOS R7"></canvas>
+
+<header class="topnav">
+  <a class="brand" href="index.html" aria-label="REBEL home">
+    <img src="assets/brand/rebel-symbol.svg" alt="">
+    <span class="word">Rebel</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="index.html">Overview</a>
+    <a href="mechanics.html" aria-current="page">Mechanics</a>
+    <a href="teardown.html">Teardown</a>
+    <a href="expedition.html">Expedition</a>
+  </nav>
+  <span class="badge">EOS R7</span>
+</header>
+
+<div class="scene-head">
+  <span class="kicker">Chapter 02</span>
+  <h1>Mechanics</h1>
+  <p class="lede">A working model on the bench. Drag to orbit within the studio's limits — then work the controls.</p>
+</div>
+
+<section class="hud glass" id="controls" style="right: clamp(18px, 4vw, 56px); top: 92px; width: 300px;" aria-label="Model controls">
+  <h3>Controls</h3>
+  <label class="ctl-label" for="lens-range">Lens — 18–150 mm</label>
+  <input type="range" id="lens-range" min="18" max="150" value="18" step="1" aria-describedby="focal-readout">
+  <div class="readout">Focal length <b id="focal-readout">018 mm</b></div>
+
+  <span class="ctl-label" style="margin-top:18px">Flash head</span>
+  <div class="seg" id="flash-seg" role="group" aria-label="Flash position">
+    <button data-v="down" aria-pressed="true">Down</button>
+    <button data-v="up" aria-pressed="false" class="red">Raise</button>
+  </div>
+
+  <span class="ctl-label" style="margin-top:18px">Articulating screen</span>
+  <div class="seg" id="lcd-seg" role="group" aria-label="Screen angle">
+    <button data-deg="0" aria-pressed="true">Closed</button>
+    <button data-deg="70" aria-pressed="false">70°</button>
+    <button data-deg="180" aria-pressed="false">Selfie</button>
+  </div>
+
+  <span class="ctl-label" style="margin-top:18px">Test fire</span>
+  <button class="btn btn--ghost" id="demo-shutter" style="width:100%; justify-content:center; padding:12px 18px; font-size:14px;">Release shutter</button>
+</section>
+
+<section class="hud glass" style="left: clamp(18px, 4vw, 56px); bottom: 34px; max-width: 320px;" aria-label="Model information">
+  <h3>On the bench</h3>
+  <p>The 18–150's rear group breathes as it zooms; the STM focus unit drives the front. The screen swings 175° on its side hinge — set it to Selfie to face the lens.</p>
+</section>
+
+<div class="drag-hint" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/></svg>
+  Drag to orbit · scroll dolly
+</div>
+
+<footer style="position:absolute; bottom:0; left:0; right:0; z-index:0; padding: 18px 6vw; border-top: 1px solid rgba(215,183,123,.14); display:flex; justify-content:space-between; align-items:center;">
+  <span class="fine data">02 — Mechanics</span>
+  <a class="btn btn--primary" href="teardown.html" style="padding: 10px 22px; font-size: 14px;">Next · Teardown
+    <svg class="arrow" viewBox="0 0 22 10" fill="none" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+  </a>
+</footer>
+
+<script type="module">
+  import { initShell } from './js/shell.js';
+  import { initMechanics } from './js/scenes/mechanics.js';
+  initShell('Bench setup');
+  initMechanics();
+</script>
+</body>
+</html>
